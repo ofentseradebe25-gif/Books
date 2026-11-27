@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Hymn not found · Methodist Hymn Book{% endblock %}
+{% block content %}
+<p class="empty">That hymn isn’t in the book. <a href="{{ url_for('index') }}">Go to all hymns</a>.</p>
+{% endblock %}

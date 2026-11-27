@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="search" action="{{ url_for('index') }}" method="get" role="search">
+  <label for="q" class="visually-hidden">Search hymns</label>
+  <input id="q" name="q" type="search" value="{{ query }}"
+         placeholder="Search by number, title or words" autocomplete="off">
+  <button type="submit">Search</button>
+</form>
+
+{% if hymns %}
+<ol class="hymn-list">
+  {% for h in hymns %}
+  <li>
+    <a href="{{ url_for('hymn', number=h.number) }}">
+      <span class="num">{{ h.number }}</span>
+      <span class="titles">
+        <span class="title">{{ h.title }}</span>
+        {% if h.author %}<span class="author">{{ h.author }}</span>{% endif %}
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">No hymns match “{{ query }}”. Try a hymn number or a line you remember.</p>
+{% endif %}
+{% endblock %}

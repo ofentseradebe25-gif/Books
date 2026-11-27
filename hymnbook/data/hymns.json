@@ -1,0 +1,23 @@
+[
+  {
+    "number": 1,
+    "title": "O for a thousand tongues to sing",
+    "first_line": "O for a thousand tongues to sing",
+    "author": "Charles Wesley",
+    "lyrics": "O for a thousand tongues to sing\nMy great Redeemer's praise,\nThe glories of my God and King,\nThe triumphs of His grace!"
+  },
+  {
+    "number": 2,
+    "title": "Love divine, all loves excelling",
+    "first_line": "Love divine, all loves excelling",
+    "author": "Charles Wesley",
+    "lyrics": "Love divine, all loves excelling,\nJoy of heaven, to earth come down;\nFix in us thy humble dwelling,\nAll thy faithful mercies crown!"
+  },
+  {
+    "number": 3,
+    "title": "And can it be",
+    "first_line": "And can it be that I should gain",
+    "author": "Charles Wesley",
+    "lyrics": "And can it be that I should gain\nAn interest in the Saviour's blood?\nDied He for me, who caused His pain?\nFor me, who Him to death pursued?"
+  }
+]

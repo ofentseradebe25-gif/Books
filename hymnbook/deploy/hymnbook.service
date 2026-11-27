@@ -1,0 +1,15 @@
+[Unit]
+Description=Methodist hymn book (Gunicorn)
+After=network.target
+
+[Service]
+User=hymnbook
+Group=hymnbook
+WorkingDirectory=/opt/hymnbook
+Environment="HYMNBOOK_DB=/opt/hymnbook/hymns.db"
+ExecStart=/opt/hymnbook/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

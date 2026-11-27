@@ -1,0 +1,87 @@
+:root {
+  --paper: #f3f5f8;
+  --ink: #1a2230;
+  --navy: #1f3a6e;
+  --flame: #b3261e;
+  --rule: #d5dae3;
+  --muted: #5a6577;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12161e;
+    --ink: #e8ebf1;
+    --navy: #9db5e8;
+    --flame: #ff8a80;
+    --rule: #2a3242;
+    --muted: #9aa5b8;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+a { color: var(--navy); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--flame);
+  outline-offset: 2px;
+}
+.site-header { border-bottom: 1px solid var(--rule); padding: 1rem 1.25rem; }
+.site-name {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+}
+main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.search { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+.search input {
+  flex: 1; min-width: 0; padding: .75rem 1rem; font: inherit;
+  border: 1px solid var(--rule); border-radius: 6px;
+  background: transparent; color: inherit;
+}
+.search button {
+  padding: .75rem 1.25rem; font: inherit; font-weight: 600;
+  border: 0; border-radius: 6px; background: var(--navy); color: var(--paper);
+  cursor: pointer;
+}
+.hymn-list { list-style: none; margin: 0; padding: 0; }
+.hymn-list li { border-top: 1px solid var(--rule); }
+.hymn-list a {
+  display: flex; gap: 1rem; align-items: baseline;
+  padding: .9rem .25rem; text-decoration: none; color: inherit;
+}
+.hymn-list a:hover .title { text-decoration: underline; }
+.num {
+  flex: 0 0 3rem; text-align: right;
+  font-family: var(--serif); font-size: 1.25rem; font-weight: 700;
+  color: var(--flame); font-variant-numeric: tabular-nums;
+}
+.titles { display: flex; flex-direction: column; }
+.title { font-family: var(--serif); font-size: 1.1rem; }
+.author { color: var(--muted); font-size: .9rem; }
+.empty { color: var(--muted); }
+.hymn h1 {
+  font-family: var(--serif); font-size: 1.75rem; line-height: 1.25;
+  margin: 1rem 0 .25rem;
+}
+.hymn-number { color: var(--flame); margin-right: .35rem; }
+.verse {
+  font-family: var(--serif); font-size: 1.25rem; line-height: 1.7;
+  white-space: pre-line; margin: 1.5rem 0; max-width: 34rem;
+}
+.back { margin: 0; font-size: .9rem; }
+.pager {
+  display: flex; justify-content: space-between;
+  border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 2rem;
+}

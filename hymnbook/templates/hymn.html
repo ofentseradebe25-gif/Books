@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ hymn.number }}. {{ hymn.title }} · Methodist Hymn Book{% endblock %}
+{% block content %}
+<article class="hymn">
+  <p class="back"><a href="{{ url_for('index') }}">All hymns</a></p>
+  <h1><span class="hymn-number">{{ hymn.number }}</span> {{ hymn.title }}</h1>
+  {% if hymn.author %}<p class="author">{{ hymn.author }}</p>{% endif %}
+  {% for verse in verses %}
+  <p class="verse">{{ verse }}</p>
+  {% endfor %}
+  <nav class="pager" aria-label="Hymn navigation">
+    {% if prev %}<a href="{{ url_for('hymn', number=prev.number) }}">Hymn {{ prev.number }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="{{ url_for('hymn', number=next.number) }}">Hymn {{ next.number }}</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}
